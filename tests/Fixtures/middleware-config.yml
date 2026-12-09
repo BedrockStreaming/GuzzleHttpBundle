@@ -1,0 +1,6 @@
+m6web_guzzlehttp:
+    clients:
+        first:
+            base_uri: "http://domain.tld"
+        second:
+            base_uri: "http://domain2.tld"
