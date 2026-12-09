@@ -39,6 +39,8 @@ class MiddlewarePass implements CompilerPassInterface
             $middlewareArguments[$clientId] = [];
         }
 
-        $middlewareArguments[$clientId][] = $middlewareDefinition;
+        // A reference, not the definition: an inline definition is built once per client, and each instance would
+        // push itself onto the handler stacks of all the clients it is tagged for.
+        $middlewareArguments[$clientId][] = new Reference($serviceId);
     }
 }
